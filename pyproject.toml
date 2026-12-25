@@ -1,8 +1,10 @@
 [project]
 name = "mcp-practice"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hands-on notes, code and tests for learning the MCP Python SDK"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "anandahs" }
 ]
@@ -10,9 +12,6 @@ requires-python = ">=3.11"
 dependencies = [
     "mcp[cli,rich,skills]>=2.3",
 ]
-
-[project.scripts]
-mcp-practice = "mcp_practice:main"
 
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]

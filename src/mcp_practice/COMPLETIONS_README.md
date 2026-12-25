@@ -66,7 +66,7 @@ Completion(values=first_100, total=len(all_matches), has_more=True)
 
 The nice thing about completions is that they are a plain function of (ref, argument, context), so
 they test well without a running server. Use the in-memory client, as in
-`test_calculator_server.py`.
+`test_server.py`.
 
 1. **Automated (recommended).** Installed by `uv sync` (see "Run the tests" in the main README):
    ```bash

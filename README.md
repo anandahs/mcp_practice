@@ -255,3 +255,7 @@ Autocomplete for prompt arguments and resource template parameters, with tests. 
 ## Practice: Elicitation
 
 The server asks the user a question in the middle of a tool call, with tests where the test client answers. Notes and code: [ELICITATION_README.md](src/mcp_practice/ELICITATION_README.md) (code in [elicitation_server.py](src/mcp_practice/elicitation_server.py), tests in [test_elicitation_server.py](src/mcp_practice/test_elicitation_server.py)).
+
+## License
+
+[MIT](LICENSE). The examples follow the official [MCP Python SDK docs](https://py.sdk.modelcontextprotocol.io/) (the SDK is MIT-licensed, copyright Anthropic, PBC); the notes and tests are my own.
