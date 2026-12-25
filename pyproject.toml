@@ -23,3 +23,8 @@ dev = [
     "inline-snapshot>=0.38.0",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+# Lets the tests do `from server import mcp` and run with a plain `uv run pytest`.
+pythonpath = ["src/mcp_practice"]
+testpaths = ["src/mcp_practice"]

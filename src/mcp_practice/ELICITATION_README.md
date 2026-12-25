@@ -82,7 +82,7 @@ The test client plays the user, with a callback that answers for it. The tests c
 - URL mode: accept gives the "complete the payment" message
 
 ```bash
-PYTHONPATH=src/mcp_practice uv run pytest src/mcp_practice/test_elicitation_server.py
+uv run pytest src/mcp_practice/test_elicitation_server.py
 ```
 
 **The Inspector probably can't do this**, like completions: it needs a client that answers

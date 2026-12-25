@@ -68,9 +68,9 @@ The nice thing about completions is that they are a plain function of (ref, argu
 they test well without a running server. Use the in-memory client, as in
 `test_calculator_server.py`.
 
-1. **Automated (recommended).** Needs pytest (see "Run the tests" in the main README):
+1. **Automated (recommended).** Installed by `uv sync` (see "Run the tests" in the main README):
    ```bash
-   PYTHONPATH=src/mcp_practice uv run pytest src/mcp_practice/test_completions_server.py
+   uv run pytest src/mcp_practice/test_completions_server.py
    ```
    The tests cover: capability declared, prefix filtering (`py` gives `python`), empty prefix gives all,
    unknown argument gives `[]`, `repo` depends on `owner`, and no owner gives `[]`.

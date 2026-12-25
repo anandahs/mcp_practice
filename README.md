@@ -1,6 +1,51 @@
 # mcp_practice
 
-A small MCP server for practice: one tool, one resource and one prompt. Run it and test it in the MCP Inspector.
+Hands-on notes and runnable code for learning the [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/) (2.x).
+Each topic follows one page of the official docs and has a small server, a plain-language README, and tests where they help.
+
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/) (it installs the right Python and packages for you).
+
+```bash
+git clone https://github.com/anandahs/mcp_practice.git
+cd mcp_practice
+uv sync                                       # creates .venv with everything from uv.lock
+uv run pytest                                 # runs all the tests (16 should pass)
+uv run mcp dev src/mcp_practice/server.py     # starts a server and opens the MCP Inspector
+```
+
+You never activate the `.venv`. Put `uv run` in front of commands instead.
+
+## Learning path
+
+Go in this order. Each row has the notes first, then the code to read.
+
+| # | Topic | Notes | Code | Try it |
+| --- | --- | --- | --- | --- |
+| 1 | The basics: tool, resource, prompt | [What the server has](#what-the-server-has) | [server.py](src/mcp_practice/server.py) | Inspector |
+| 2 | Capabilities and server instructions | [Practice: Capabilities](#practice-capabilities) | [client.py](src/mcp_practice/client.py) | Run `client.py` |
+| 3 | Structured output | [STRUCTURED_OUTPUT_README.md](src/mcp_practice/STRUCTURED_OUTPUT_README.md) | [structured_output_server.py](src/mcp_practice/structured_output_server.py) | Inspector |
+| 4 | Resources | [RESOURCES_README.md](src/mcp_practice/RESOURCES_README.md) | [resources_server.py](src/mcp_practice/resources_server.py) | Inspector |
+| 5 | URI templates | [URI_TEMPLATES_README.md](src/mcp_practice/URI_TEMPLATES_README.md) | [uri_templates_server.py](src/mcp_practice/uri_templates_server.py) | Inspector |
+| 6 | Prompts | [PROMPTS_README.md](src/mcp_practice/PROMPTS_README.md) | [prompts_server.py](src/mcp_practice/prompts_server.py) | Inspector |
+| 7 | Completions | [COMPLETIONS_README.md](src/mcp_practice/COMPLETIONS_README.md) | [completions_server.py](src/mcp_practice/completions_server.py) | Tests only (the Inspector has no completions UI) |
+| 8 | Elicitation | [ELICITATION_README.md](src/mcp_practice/ELICITATION_README.md) | [elicitation_server.py](src/mcp_practice/elicitation_server.py) | Tests only |
+
+To open any server in the Inspector: `uv run mcp dev src/mcp_practice/<file>.py`.
+To run one test file: `uv run pytest src/mcp_practice/test_completions_server.py -v`.
+
+## Extra examples
+
+Small servers from the tools and server-instructions pages, kept in [examples/](examples/):
+
+| File | What it shows |
+| --- | --- |
+| [calculator_server.py](examples/calculator_server.py) | The smallest possible server: one `add` tool |
+| [book_server.py](examples/book_server.py) | Tools, a resource, and `ToolError` for a clean failure message |
+| [book_shop_mcp.py](examples/book_shop_mcp.py) | Tool arguments (`Field`, `Literal`, a Pydantic model), annotations, and server `instructions` |
+
+Run one with `uv run mcp dev examples/book_server.py`.
 
 ## Setup
 
@@ -28,15 +73,16 @@ uv run mcp dev src/mcp_practice/server.py
 
 Other modes: `mcp run <file>` starts only the server (no Inspector); `mcp install <file>` registers it with Claude Desktop.
 
-## Run the tests (important)
+## Run the tests
 
 ```bash
-uv add --dev pytest inline-snapshot
-PYTHONPATH=src/mcp_practice uv run pytest src/mcp_practice/test_calculator_server.py
+uv run pytest                                    # everything
+uv run pytest src/mcp_practice/test_elicitation_server.py -v   # one file
 ```
 
-- The first line installs the test tools into this project's `.venv` (once). Without it you get `Failed to spawn: pytest`.
-- `PYTHONPATH=src/mcp_practice` is needed because the test does `from server import mcp`, and `server.py` sits inside the `mcp_practice` package. Without it you get `No module named 'server'`.
+`pytest` and `inline-snapshot` are in the `dev` group of `pyproject.toml`, so `uv sync` already installs them.
+The `pythonpath` setting in `pyproject.toml` lets the tests do `from server import mcp` without any extra flags.
+The tests use the in-memory `Client(mcp)`, so no server needs to be running.
 
 ## The MCP Inspector
 
@@ -111,7 +157,7 @@ One line per feature. "Done" means there is a practice file and notes in this fo
 |---|---|
 | `uv run mcp dev <file>` | Server plus Inspector (needs a global named `mcp`, `server` or `app`) |
 | `uv run mcp run <file>` | Server only (stdio; add `--transport streamable-http` for http://localhost:8000/mcp) |
-| `PYTHONPATH=src/mcp_practice uv run pytest src/mcp_practice/test_<name>.py -v` | Run one test file |
+| `uv run pytest src/mcp_practice/test_<name>.py -v` | Run one test file |
 
 **Rules I keep forgetting**
 - A prompt or resource is a *request from the app or user*. A tool is a *decision by the model*.
@@ -175,7 +221,7 @@ The client only works while the server from the first command is running. If it 
 
 Server instructions are a short text the server sends to the client once, when the connection starts. It is part of the handshake reply (`initialize`), together with the server's name, version and capabilities. An AI client usually adds it to the model's context, so it tells the model how to use the tools together.
 
-Set it when you create the server (`book_shop_mcp.py`):
+Set it when you create the server (`examples/book_shop_mcp.py`):
 
 ```python
 mcp = MCPServer(
