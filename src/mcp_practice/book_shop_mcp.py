@@ -7,7 +7,7 @@ from mcp.types import ToolAnnotations
 
 mcp = MCPServer(
     "Bookshop",
-    instructions="Call check_stock before reserve_book. If a book is out of stock,If a book is out of stock, offer order_book instead.",
+    instructions="Call check_stock before reserve_book. If a book is out of stock, offer order_book instead.",
 )
 
 
